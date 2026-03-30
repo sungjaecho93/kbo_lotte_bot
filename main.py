@@ -31,6 +31,11 @@ def run_report(settings: Settings, target_date: date | None = None) -> bool:
     logger.info(f"Target date: {target_date}")
 
     games = fetch_games(target_date)
+
+    if not games:
+        logger.info(f"No games on {target_date} — skipping notification")
+        return True
+
     standings = fetch_standings()
     hitters = fetch_hitter_leaders(top_n=10)
     pitchers = fetch_pitcher_leaders(top_n=10)
@@ -84,6 +89,11 @@ def main():
         setup_logger(settings.log_level)
 
         games = fetch_games(target_date)
+
+        if not games:
+            print(f"⏸ {target_date} — 경기 없음. 알림을 보내지 않습니다.")
+            return
+
         standings = fetch_standings()
         hitters = fetch_hitter_leaders(top_n=10)
         pitchers = fetch_pitcher_leaders(top_n=10)

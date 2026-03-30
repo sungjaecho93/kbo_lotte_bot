@@ -1,9 +1,9 @@
 name: KBO Daily Report
 
 on:
-  # 매일 KST 08:00 실행 (UTC 23:00 전날)
+  # 매일 KST 09:55 실행 (UTC 00:55)
   schedule:
-    - cron: '0 23 * * *'
+    - cron: '55 0 * * *'
 
   # 수동 실행 버튼
   workflow_dispatch:
